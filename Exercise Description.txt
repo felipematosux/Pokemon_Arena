@@ -1,0 +1,41 @@
+/**
+ * POKÉMON ARENA: ABSTRACT CLASSES & POLYMORPHISM
+ *
+ * Objective: Build a battle simulation system to practice Abstract Classes,
+ * Interfaces, Enums, Polymorphism, and Downcasting (without using Singleton).
+ *
+ * ARCHITECTURE & BUSINESS RULES:
+ * * 1. ENUM: ElementalType
+ * - Constants: FIRE, WATER, GRASS, ELECTRIC.
+ * - Create a private final attribute `weakness` (String).
+ * - Create a constructor to set the weakness and a getter for it.
+ *
+ * 2. INTERFACE: BattleReady
+ * - Create an interface with a single method: `void performAttack()`.
+ *
+ * 3. ABSTRACT CLASS: AbstractPokemon (Implements BattleReady)
+ * - This is the core template. It CANNOT be instantiated directly.
+ * - Protected attributes: `name` (String), `level` (int), `type` (ElementalType).
+ * - Create a constructor to initialize these attributes.
+ * - Create an ABSTRACT method: `public abstract void battleCry();` (No body allowed!).
+ * - Implement `performAttack()` from the interface to print a generic attack message 
+ * using the pokemon's name and type.
+ *
+ * 4. CONCRETE SUBCLASSES:
+ * - Create `RegularPokemon` (extends AbstractPokemon).
+ * - Implement the required `battleCry()` method to print a standard sound.
+ * * - Create `MythicalPokemon` (extends AbstractPokemon).
+ * - Make this class `final` (no one can inherit from a Mythical Pokémon).
+ * - Implement the required `battleCry()` method to print an echoing, legendary sound.
+ * - Create a specific method: `public final void levitate()`. Prints a levitation message.
+ *
+ * 5. MAIN EXECUTION (Polymorphism & Casting):
+ * - Create a class `ArenaTest` with the `main` method.
+ * - Instantiate an array of `AbstractPokemon` containing at least one `RegularPokemon` 
+ * and one `MythicalPokemon`.
+ * - Iterate through the array using a foreach loop:
+ * a) Call `battleCry()`.
+ * b) Call `performAttack()`.
+ * c) Use the `instanceof` keyword: If the current object is a `MythicalPokemon`, 
+ * perform a downcast and call the `levitate()` method.
+ */
